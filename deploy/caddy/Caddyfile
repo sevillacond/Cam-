@@ -1,0 +1,35 @@
+# Modelo de proxy reverso Caddy para mesma origem (OctoCam + LightNVR)
+# Substitua nvr.sua-rede.local e 127.0.0.1:8080 pelos valores reais do seu Debian.
+# Nunca abra portas de câmeras RTSP ou do go2rtc diretamente na internet.
+
+nvr.sua-rede.local {
+  encode zstd gzip
+
+  header {
+    X-Content-Type-Options "nosniff"
+    Referrer-Policy "no-referrer"
+    Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  }
+
+  # Rotas autenticadas da API do LightNVR
+  handle /api/* {
+    reverse_proxy 127.0.0.1:8080
+  }
+
+  # Sinalização WebRTC / MSE proxied exclusivamente pelo LightNVR
+  handle /go2rtc/* {
+    reverse_proxy 127.0.0.1:8080
+  }
+
+  # Segmentos HLS autenticados
+  handle /hls/* {
+    reverse_proxy 127.0.0.1:8080
+  }
+
+  # Build estático do OctoCam (dist/)
+  handle {
+    root * /srv/octocam/dist
+    try_files {path} /index.html
+    file_server
+  }
+}

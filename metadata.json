@@ -1,0 +1,6 @@
+{
+  "name": "OctoCam",
+  "description": "Cliente multiplataforma de videomonitoramento para servidores LightNVR com visualização ao vivo, mosaicos, gravações, diagnóstico e suporte a PWA e Smart TV.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

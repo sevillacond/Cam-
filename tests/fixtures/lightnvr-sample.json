@@ -1,0 +1,36 @@
+{
+  "_note": "Fixture anonimizada de referência para testes de contrato do LightNVR SDK (sem dados pessoais ou credenciais reais).",
+  "systemInfo": {
+    "version": "1.x-exemplo",
+    "versions": {
+      "lightnvr": "1.x-exemplo"
+    }
+  },
+  "streams": [
+    {
+      "name": "cam_exemplo_01",
+      "display_name": "Entrada Exemplo",
+      "width": 1920,
+      "height": 1080,
+      "fps": 15,
+      "codec": "h264",
+      "enabled": 1,
+      "record": 1,
+      "has_substream": true,
+      "substream_name": "cam_exemplo_01_sub",
+      "ptz_enabled": false,
+      "audio_enabled": true
+    }
+  ],
+  "recordings": [
+    {
+      "id": "rec_exemplo_001",
+      "stream_name": "cam_exemplo_01",
+      "start_time": "2026-12-26T12:00:00.000Z",
+      "duration": 600,
+      "size_bytes": 104857600,
+      "codec": "h264",
+      "trigger_type": "continuous"
+    }
+  ]
+}

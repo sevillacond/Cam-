@@ -1,0 +1,15 @@
+{
+  "id": "br.octocam.webos",
+  "version": "0.1.0",
+  "vendor": "OctoCam",
+  "type": "web",
+  "main": "index.html",
+  "title": "OctoCam",
+  "icon": "pwa-192x192.png",
+  "largeIcon": "pwa-512x512.png",
+  "bgColor": "#0B1220",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": true,
+  "requiredMemory": 80,
+  "appDescription": "Cliente de videomonitoramento para servidores LightNVR."
+}
